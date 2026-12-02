@@ -16,7 +16,7 @@ export const Modal = ({ children, isLarge, open, disableClose, onOpenChange, des
 	return (
 		<AlertDialog.Root onOpenChange={onOpenChange} open={open}>
 			<AlertDialog.Portal>
-				<AlertDialog.Overlay className="fixed inset-0 bg-black/75 backdrop-blur-xs data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in" />
+				<AlertDialog.Overlay className="data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in fixed inset-0 bg-black/75 backdrop-blur-xs" />
 				<AlertDialog.Content
 					className={twMerge(
 						'fixed top-1/2 left-1/2 w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-lg bg-white p-6 md:w-lg',
@@ -28,7 +28,7 @@ export const Modal = ({ children, isLarge, open, disableClose, onOpenChange, des
 					<AlertDialog.Title className="sr-only">Modal</AlertDialog.Title>
 					<AlertDialog.Description className="sr-only">{description ?? 'Modal de confirmação'}</AlertDialog.Description>
 					<AlertDialog.Cancel
-						className="absolute top-3 right-3 flex size-7 cursor-pointer items-center justify-center rounded-full border border-transparent font-semibold text-gray-800 text-sm hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50"
+						className="absolute top-3 right-3 flex size-7 cursor-pointer items-center justify-center rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50"
 						disabled={disableClose}
 					>
 						<CircleX role="close-modal" size={20} />

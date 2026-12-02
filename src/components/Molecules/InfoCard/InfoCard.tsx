@@ -15,7 +15,7 @@ export const InfoCard = ({ title, description, className, ...props }: InfoCardPr
 			)}
 			{...props}
 		>
-			<h3 className="font-bold text-gray-800 text-lg">{title}</h3>
+			<h3 className="text-lg font-bold text-gray-800">{title}</h3>
 			<p className="mt-2 text-gray-500">{description}</p>
 		</div>
 	)

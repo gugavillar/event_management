@@ -100,7 +100,7 @@ export const FilterDrawer = ({ type, query, setQuery, isPaymentType, isIntereste
 			>
 				<span className="max-md:hidden">Filtros</span>
 				{filterCount > 0 && (
-					<span className="items-center rounded-full bg-teal-800 px-1.5 py-0.5 font-medium text-white text-xs max-sm:absolute max-sm:-top-2 max-sm:right-0 md:inline-flex">
+					<span className="items-center rounded-full bg-teal-800 px-1.5 py-0.5 text-xs font-medium text-white max-sm:absolute max-sm:-top-2 max-sm:right-0 md:inline-flex">
 						{filterCount}
 					</span>
 				)}

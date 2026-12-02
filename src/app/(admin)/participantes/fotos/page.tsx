@@ -1,8 +1,6 @@
 import { Pictures } from '@/components/Templates'
 import { generatePage, QUERY_KEYS } from '@/constants'
-import { HydrationInfinityProvider } from '@/providers/HydrationInfinityProvider'
 import { HydrationProvider } from '@/providers/HydrationProver'
-import { getEvents } from '@/services/queries/events'
 import { getParticipants, getParticipantsCities } from '@/services/queries/participants'
 
 type SearchParams = {
@@ -27,7 +25,6 @@ export default async function PicturesPage({ searchParams }: SearchParams) {
 	const searchParticipant = params.searchParticipant
 	const page = generatePage(params.page)
 
-	const getAllEvents = () => getEvents({ page: 1, searchEvent: '' })
 	const getCities = () => getParticipantsCities(false, eventId)
 	const getAllParticipants = () =>
 		getParticipants({
@@ -38,15 +35,13 @@ export default async function PicturesPage({ searchParams }: SearchParams) {
 		})
 
 	return (
-		<HydrationInfinityProvider initialPageParam={1} queryFn={getAllEvents} queryKey={[QUERY_KEYS.EVENTS_INFINITY, '']}>
-			<HydrationProvider queryFn={getCities} queryKey={[QUERY_KEYS.PARTICIPANTS_CITIES, undefined, eventId]}>
-				<HydrationProvider
-					queryFn={getAllParticipants}
-					queryKey={[QUERY_KEYS.PARTICIPANTS, eventId, searchParticipant, undefined, city, undefined, page]}
-				>
-					<Pictures />
-				</HydrationProvider>
+		<HydrationProvider queryFn={getCities} queryKey={[QUERY_KEYS.PARTICIPANTS_CITIES, undefined, eventId]}>
+			<HydrationProvider
+				queryFn={getAllParticipants}
+				queryKey={[QUERY_KEYS.PARTICIPANTS, eventId, searchParticipant, undefined, city, undefined, page]}
+			>
+				<Pictures />
 			</HydrationProvider>
-		</HydrationInfinityProvider>
+		</HydrationProvider>
 	)
 }

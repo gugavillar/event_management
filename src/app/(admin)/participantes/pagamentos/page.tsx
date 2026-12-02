@@ -1,8 +1,6 @@
 import { ParticipantsPayments } from '@/components/Templates'
 import { generatePage, QUERY_KEYS } from '@/constants'
-import { HydrationInfinityProvider } from '@/providers/HydrationInfinityProvider'
 import { HydrationProvider } from '@/providers/HydrationProver'
-import { getEvents } from '@/services/queries/events'
 import { getParticipantsCities, getPayments } from '@/services/queries/participants'
 
 type SearchParams = {
@@ -29,7 +27,6 @@ export default async function ParticipantsPaymentsPage({ searchParams }: SearchP
 	const debounceCityValue = params.cityParticipant
 	const page = generatePage(params.pageParticipantPayment)
 
-	const getAllEvents = () => getEvents({ page: 1, searchEvent: '' })
 	const getAllPayments = () =>
 		getPayments({
 			eventId: debounceEventIdValue,
@@ -52,18 +49,12 @@ export default async function ParticipantsPaymentsPage({ searchParams }: SearchP
 				page,
 			]}
 		>
-			<HydrationInfinityProvider
-				initialPageParam={1}
-				queryFn={getAllEvents}
-				queryKey={[QUERY_KEYS.EVENTS_INFINITY, '']}
+			<HydrationProvider
+				queryFn={getCities}
+				queryKey={[QUERY_KEYS.PARTICIPANTS_CITIES, undefined, debounceEventIdValue]}
 			>
-				<HydrationProvider
-					queryFn={getCities}
-					queryKey={[QUERY_KEYS.PARTICIPANTS_CITIES, undefined, debounceEventIdValue]}
-				>
-					<ParticipantsPayments />
-				</HydrationProvider>
-			</HydrationInfinityProvider>
+				<ParticipantsPayments />
+			</HydrationProvider>
 		</HydrationProvider>
 	)
 }

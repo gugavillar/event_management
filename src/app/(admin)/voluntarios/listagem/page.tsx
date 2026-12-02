@@ -1,8 +1,6 @@
 import { Volunteers } from '@/components/Templates'
 import { generatePage, QUERY_KEYS } from '@/constants'
-import { HydrationInfinityProvider } from '@/providers/HydrationInfinityProvider'
 import { HydrationProvider } from '@/providers/HydrationProver'
-import { getEvents } from '@/services/queries/events'
 import { getFunctions, getVolunteers, getVolunteersCities } from '@/services/queries/volunteers'
 
 type SearchParams = {
@@ -32,7 +30,6 @@ export default async function VolunteersPage({ searchParams }: SearchParams) {
 	const debounceCityValue = params.cityVolunteer
 	const page = generatePage(params.pageVolunteer)
 
-	const getAllEvents = () => getEvents({ page: 1, searchEvent: '' })
 	const getAllVolunteers = () =>
 		getVolunteers({
 			eventId: debounceEventIdValue,
@@ -46,28 +43,26 @@ export default async function VolunteersPage({ searchParams }: SearchParams) {
 	const getCities = () => getVolunteersCities(debounceEventIdValue)
 
 	return (
-		<HydrationInfinityProvider initialPageParam={1} queryFn={getAllEvents} queryKey={[QUERY_KEYS.EVENTS_INFINITY, '']}>
-			<HydrationProvider
-				queryFn={getAllVolunteers}
-				queryKey={[
-					QUERY_KEYS.VOLUNTEERS,
-					debounceEventIdValue,
-					debounceSearchValue,
-					debounceStatusValue,
-					debounceRoleValue,
-					debounceCityValue,
-					page,
-				]}
-			>
-				<HydrationProvider queryFn={getCities} queryKey={[QUERY_KEYS.VOLUNTEERS_CITIES, debounceEventIdValue]}>
-					<HydrationProvider
-						queryFn={getAllFunctions}
-						queryKey={[QUERY_KEYS.VOLUNTEERS_FUNCTIONS, '', debounceEventIdValue]}
-					>
-						<Volunteers />
-					</HydrationProvider>
+		<HydrationProvider
+			queryFn={getAllVolunteers}
+			queryKey={[
+				QUERY_KEYS.VOLUNTEERS,
+				debounceEventIdValue,
+				debounceSearchValue,
+				debounceStatusValue,
+				debounceRoleValue,
+				debounceCityValue,
+				page,
+			]}
+		>
+			<HydrationProvider queryFn={getCities} queryKey={[QUERY_KEYS.VOLUNTEERS_CITIES, debounceEventIdValue]}>
+				<HydrationProvider
+					queryFn={getAllFunctions}
+					queryKey={[QUERY_KEYS.VOLUNTEERS_FUNCTIONS, '', debounceEventIdValue]}
+				>
+					<Volunteers />
 				</HydrationProvider>
 			</HydrationProvider>
-		</HydrationInfinityProvider>
+		</HydrationProvider>
 	)
 }
