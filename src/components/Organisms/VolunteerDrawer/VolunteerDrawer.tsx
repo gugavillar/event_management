@@ -67,7 +67,7 @@ export const VolunteerDrawer = memo(({ selectedVolunteer, setSelectedVolunteer }
 			birthdate: formatDateToSendToApi(values.birthdate),
 			phone: values.phone.replace(/\D/g, ''),
 			relativePhone: values.relativePhone.replace(/\D/g, ''),
-			...(!selectedVolunteer && { inscriptionType: 'internal' as const }),
+			...(!selectedVolunteer?.id && { inscriptionType: 'internal' as const }),
 		}
 
 		if (selectedVolunteer?.id) {
