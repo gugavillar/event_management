@@ -68,7 +68,7 @@ export const ParticipantDrawer = memo(({ selectedParticipant, setSelectedPartici
 			hostPhone: data.hostPhone.replace(/\D/g, ''),
 			phone: data.phone.replace(/\D/g, ''),
 			responsiblePhone: data.responsiblePhone.replace(/\D/g, ''),
-			...(!selectedParticipant && { inscriptionType: 'internal' as const }),
+			...(!selectedParticipant?.id && { inscriptionType: 'internal' as const }),
 		}
 
 		if (selectedParticipant?.id) {
