@@ -52,11 +52,11 @@ export const FileInput = () => {
 				</p>
 			</div>
 			{file ? (
-				<div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-primary/10 p-4">
-					<FileText className="size-8 shrink-0 text-primary" />
+				<div className="bg-primary/10 flex items-center gap-3 rounded-lg border border-gray-200 p-4">
+					<FileText className="text-primary size-8 shrink-0" />
 					<div className="min-w-0 flex-1">
-						<p className="truncate text-black/80 text-sm">{file?.name}</p>
-						<p className="text-gray-500 text-xs">{(file?.size / 1024).toFixed(0)} KB</p>
+						<p className="truncate text-sm text-black/80">{file?.name}</p>
+						<p className="text-xs text-gray-500">{(file?.size / 1024).toFixed(0)} KB</p>
 					</div>
 					<button
 						className="cursor-pointer text-gray-500 transition-colors hover:text-red-500"
@@ -88,19 +88,19 @@ export const FileInput = () => {
 								type="file"
 							/>
 							<button
-								className='w-full cursor-pointer cursor-pointer" rounded-lg border-2 border-gray-200 border-dashed p-8 text-center transition-colors hover:border-primary/50 hover:bg-primary/10'
+								className='cursor-pointer" hover:border-primary/50 hover:bg-primary/10 w-full cursor-pointer rounded-lg border-2 border-dashed border-gray-200 p-8 text-center transition-colors'
 								onClick={() => inputRef.current?.click()}
 								type="button"
 							>
 								<Upload className="mx-auto mb-3 size-10 text-gray-500" />
-								<p className="text-black/80 text-sm">Clique para selecionar a imagem do evento</p>
-								<p className="mt-1 text-gray-500 text-xs">Apenas PNG, máximo de 1MB</p>
+								<p className="text-sm text-black/80">Clique para selecionar a imagem do evento</p>
+								<p className="mt-1 text-xs text-gray-500">Apenas PNG, máximo de 1MB</p>
 							</button>
 						</>
 					)}
 				/>
 			)}
-			{errors.file && <p className="text-red-500 text-xs">{errors?.file?.message as string}</p>}
+			{errors.file && <p className="text-xs text-red-500">{errors?.file?.message as string}</p>}
 		</div>
 	)
 }

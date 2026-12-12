@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.1/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
 	"assist": {
 		"actions": {
 			"source": {
@@ -86,7 +86,7 @@
 				"useValidAriaRole": "off"
 			},
 			"correctness": { "noUnusedImports": "error" },
-			"nursery": { "useSortedClasses": "error" },
+			"nursery": { "useTailwindSortedClasses": "error" },
 			"performance": {
 				"noAccumulatingSpread": "off"
 			},

@@ -43,7 +43,7 @@ export const PaymentChoice = ({
 						Valor da inscrição: <span className="font-semibold">{currencyValue(registrationValue as number)}</span>
 					</h3>
 					<div className="space-y-8 text-center">
-						<h2 className="font-semibold text-lg">
+						<h2 className="text-lg font-semibold">
 							Ao finalizar, será exibido o QR Code e um botão para copiar o código PIX. Use a opção que preferir para
 							pagar.
 						</h2>
@@ -74,7 +74,7 @@ export const PaymentChoice = ({
 						</div>
 					</div>
 					<div className="space-y-8 text-center">
-						<h2 className="font-semibold text-lg">
+						<h2 className="text-lg font-semibold">
 							Para pagamentos em dinheiro ou cartão, dirija-se à secretaria da igreja.
 						</h2>
 						<p>Recomendamos que não deixe para o último momento para evitar imprevistos.</p>

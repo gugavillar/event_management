@@ -70,7 +70,7 @@ export const Step = ({
 										<Check className="block size-3 shrink-0" />
 									)}
 								</span>
-								<span className="ms-2 font-medium text-gray-800 text-sm">{title}</span>
+								<span className="ms-2 text-sm font-medium text-gray-800">{title}</span>
 							</span>
 							<div
 								className={twMerge('h-px w-full flex-1 bg-gray-200 group-last:hidden', isSuccess && 'bg-teal-600')}
@@ -82,7 +82,7 @@ export const Step = ({
 			<div className="my-6">{steps[currentStep].content}</div>
 			<div className="mt-auto flex flex-col items-center justify-between gap-4 md:flex-row">
 				<button
-					className="inline-flex w-full cursor-pointer items-center justify-center gap-x-1 rounded-lg border border-gray-200 bg-white px-3 py-2.5 font-medium text-gray-800 text-sm hover:bg-gray-50 focus:bg-gray-50 focus:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+					className="inline-flex w-full cursor-pointer items-center justify-center gap-x-1 rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50 focus:bg-gray-50 focus:outline-hidden disabled:pointer-events-none disabled:opacity-50"
 					disabled={isPending || currentStep === 0}
 					onClick={handlePrev}
 					type="button"
@@ -92,7 +92,7 @@ export const Step = ({
 				</button>
 				{!isLastStep && (
 					<button
-						className="inline-flex w-full cursor-pointer items-center justify-center gap-x-1 rounded-lg border border-transparent bg-teal-500 px-3 py-2.5 font-medium text-sm text-white transition-all duration-300 hover:bg-teal-400 focus:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+						className="inline-flex w-full cursor-pointer items-center justify-center gap-x-1 rounded-lg border border-transparent bg-teal-500 px-3 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-teal-400 focus:outline-hidden disabled:pointer-events-none disabled:opacity-50"
 						onClick={handleNext}
 						type="button"
 					>
@@ -102,7 +102,7 @@ export const Step = ({
 				)}
 				{isLastStep && (
 					<Button
-						className="inline-flex w-full cursor-pointer items-center justify-center gap-x-1 rounded-lg border border-transparent bg-teal-500 px-3 py-2.5 font-medium text-sm text-white transition-all duration-300 hover:bg-teal-400 focus:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+						className="inline-flex w-full cursor-pointer items-center justify-center gap-x-1 rounded-lg border border-transparent bg-teal-500 px-3 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-teal-400 focus:outline-hidden disabled:pointer-events-none disabled:opacity-50"
 						isLoading={isPending}
 						onClick={handleFinish}
 						type="button"

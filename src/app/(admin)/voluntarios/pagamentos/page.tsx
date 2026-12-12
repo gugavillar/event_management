@@ -1,8 +1,6 @@
 import { VolunteersPayments } from '@/components/Templates'
 import { generatePage, QUERY_KEYS } from '@/constants'
-import { HydrationInfinityProvider } from '@/providers/HydrationInfinityProvider'
 import { HydrationProvider } from '@/providers/HydrationProver'
-import { getEvents } from '@/services/queries/events'
 import { getPayments, getVolunteersCities } from '@/services/queries/volunteers'
 
 type SearchParams = {
@@ -29,7 +27,6 @@ export default async function VolunteersPaymentsPage({ searchParams }: SearchPar
 	const debouncePaymentType = params.paymentType
 	const page = generatePage(params.pageVolunteerPayment)
 
-	const getAllEvents = () => getEvents({ page: 1, searchEvent: '' })
 	const getAllPayments = () =>
 		getPayments({
 			eventId: debounceEventIdValue,
@@ -52,15 +49,9 @@ export default async function VolunteersPaymentsPage({ searchParams }: SearchPar
 				page,
 			]}
 		>
-			<HydrationInfinityProvider
-				initialPageParam={1}
-				queryFn={getAllEvents}
-				queryKey={[QUERY_KEYS.EVENTS_INFINITY, '']}
-			>
-				<HydrationProvider queryFn={getCities} queryKey={[QUERY_KEYS.VOLUNTEERS_CITIES, debounceEventIdValue]}>
-					<VolunteersPayments />
-				</HydrationProvider>
-			</HydrationInfinityProvider>
+			<HydrationProvider queryFn={getCities} queryKey={[QUERY_KEYS.VOLUNTEERS_CITIES, debounceEventIdValue]}>
+				<VolunteersPayments />
+			</HydrationProvider>
 		</HydrationProvider>
 	)
 }

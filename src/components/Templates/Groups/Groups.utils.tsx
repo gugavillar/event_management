@@ -106,13 +106,13 @@ export const Content = (
 				<div className="flex items-center justify-between">
 					<div className="flex flex-col space-y-2.5">
 						<Header>{data.name}</Header>
-						<Text className="font-semibold text-lg">
+						<Text className="text-lg font-semibold">
 							Participantes:{' '}
 							<Text as="span" className="font-normal">
 								{totalOfParticipants}
 							</Text>
 						</Text>
-						<Text className="font-semibold text-lg">
+						<Text className="text-lg font-semibold">
 							Líderes:{' '}
 							<Text as="span" className="font-normal">
 								{totalOfLeaders}

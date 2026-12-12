@@ -1,4 +1,4 @@
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { dehydrate, HydrationBoundary, noop } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 
 import { getQueryClient } from '@/constants'
@@ -12,10 +12,12 @@ type HydrationProviderProps = {
 export const HydrationProvider = async ({ queryFn, queryKey, children }: HydrationProviderProps) => {
 	const query = getQueryClient()
 
-	await query.prefetchQuery({
-		queryFn,
-		queryKey,
-	})
+	await query
+		.query({
+			queryFn,
+			queryKey,
+		})
+		.catch(noop)
 
 	return <HydrationBoundary state={dehydrate(query)}>{children}</HydrationBoundary>
 }

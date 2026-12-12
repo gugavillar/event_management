@@ -16,7 +16,7 @@ export const Drawer = ({ children, headingTitle, handleClose, className, isOpen 
 	return (
 		<AlertDialog.Root onOpenChange={handleClose} open={isOpen}>
 			<AlertDialog.Portal>
-				<AlertDialog.Overlay className="fixed inset-0 bg-black/75 backdrop-blur-xs data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in" />
+				<AlertDialog.Overlay className="data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in fixed inset-0 bg-black/75 backdrop-blur-xs" />
 				<AlertDialog.Content
 					className={twMerge(
 						'fixed inset-e-0 top-0 z-80 size-full max-w-lg translate-x-full border-s bg-white transition-all duration-300',
@@ -32,7 +32,7 @@ export const Drawer = ({ children, headingTitle, handleClose, className, isOpen 
 						</AlertDialog.Title>
 						<AlertDialog.Description className="sr-only">Drawer de ação</AlertDialog.Description>
 						<AlertDialog.Cancel
-							className="absolute top-4 right-3 flex size-7 cursor-pointer items-center justify-center rounded-full border border-transparent font-semibold text-gray-800 text-sm hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50"
+							className="absolute top-4 right-3 flex size-7 cursor-pointer items-center justify-center rounded-full border border-transparent text-sm font-semibold text-gray-800 hover:bg-gray-100 disabled:pointer-events-none disabled:opacity-50"
 							role="close-button"
 						>
 							<CircleX size={20} />

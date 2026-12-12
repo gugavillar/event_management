@@ -91,7 +91,7 @@ export const UserPermissionDrawer = ({ selectedUser, setSelectedUser }: UserPerm
 		>
 			<DrawerBody isLoading={isLoading}>
 				<div className="flex flex-col justify-center">
-					<p className="text-gray-800/50 text-sm">
+					<p className="text-sm text-gray-800/50">
 						Selecione as páginas que o usuário poderá acessar.
 						<br />
 						As opções marcadas liberam o acesso, enquanto as desmarcadas ficam indisponíveis.
