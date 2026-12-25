@@ -9,6 +9,29 @@ type SendMailArgs = {
 	type: MEMBERS
 }
 
+type SendPasswordMailArgs = {
+	name: string
+	email: string
+	password: string
+}
+
+export const sendPasswordMail = async ({ name, email, password }: SendPasswordMailArgs) => {
+	const transporter = nodemailer.createTransport({
+		auth: {
+			pass: process.env.SEND_MAIL_PASSWORD,
+			user: 'eventos.anglicana@gmail.com',
+		},
+		service: 'gmail',
+	})
+
+	await transporter.sendMail({
+		from: `"Anglicana eventos" <eventos.anglicana@gmail.com>`,
+		subject: 'Sua senha temporária',
+		text: `Olá, ${name}!\n\nSua senha temporária é: ${password}\n\nNo próximo acesso, você precisará criar uma nova senha.`,
+		to: email,
+	})
+}
+
 export const sendMail = async ({ name, email, event, type }: SendMailArgs) => {
 	const transporter = nodemailer.createTransport({
 		auth: {

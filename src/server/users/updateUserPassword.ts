@@ -4,12 +4,13 @@ import { z } from 'zod'
 
 import { prisma } from '@/lib/prisma'
 
-export const updateUserPassword = async (userIdLogged: string, newPassword: string) => {
+export const updateUserPassword = async (userIdLogged: string, currentPassword: string, newPassword: string) => {
 	try {
 		z.object({
+			currentPassword: z.string().min(1),
 			newPassword: z.string().min(6),
 			userIdLogged: z.uuid(),
-		}).parse({ newPassword, userIdLogged })
+		}).parse({ currentPassword, newPassword, userIdLogged })
 
 		const isUserExist = await prisma.user.findUnique({
 			where: {
@@ -26,6 +27,14 @@ export const updateUserPassword = async (userIdLogged: string, newPassword: stri
 					status: 400,
 				}
 			)
+		}
+
+		if (!(await bcrypt.compare(currentPassword, isUserExist.passwordHash))) {
+			return NextResponse.json({ error: 'Senha atual incorreta' }, { status: 400 })
+		}
+
+		if (currentPassword === newPassword) {
+			return NextResponse.json({ error: 'A nova senha deve ser diferente da atual' }, { status: 400 })
 		}
 
 		return await prisma.user.update({

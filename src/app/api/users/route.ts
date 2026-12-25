@@ -28,10 +28,10 @@ const handlerGet = async (request: NextRequest) => {
 
 const handleUpdate = async (request: NextRequest) => {
 	const session = await getServerSession(authOptions)
-	const body: { password: string } = await request.json()
+	const body: { currentPassword: string; password: string } = await request.json()
 
 	return await requestProcess({
-		functions: async () => await updateUserPassword(session?.user?.id as string, body.password),
+		functions: async () => await updateUserPassword(session?.user?.id as string, body.currentPassword, body.password),
 	})
 }
 
