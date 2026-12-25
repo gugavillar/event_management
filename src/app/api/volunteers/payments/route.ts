@@ -20,6 +20,7 @@ const handlerGet = async (request: NextRequest) => {
 				paymentTypeParams as (typeof PaymentTypeAPI)[keyof typeof PaymentTypeAPI],
 				pageParams
 			),
+		permission: 'volunteers.payment',
 	})
 }
 

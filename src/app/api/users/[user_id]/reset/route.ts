@@ -17,6 +17,7 @@ const handleUpdate = async (_: NextRequest, { params }: Params) => {
 
 	return await requestProcess({
 		functions: async () => await resetUserPassword(routeParam, session?.user?.id as string),
+		permission: 'users',
 	})
 }
 

@@ -3,20 +3,25 @@ import { getServerSession } from 'next-auth'
 import { ZodError } from 'zod'
 
 import { authOptions } from '@/app/api/auth/[...nextauth]/authOptions'
+import { hasPermission, ROUTE_PERMISSIONS, safeParse } from '@/constants'
 import { formatZodValidationErrors } from '@/formatters'
 import { prisma } from '@/lib/prisma'
 
 const isDevelopmentEnvironment = process.env.NODE_ENV !== 'production'
 
+type Permission = (typeof ROUTE_PERMISSIONS)[keyof typeof ROUTE_PERMISSIONS]
+
 type RequestProcessProps<T> = {
 	functions: () => Promise<T>
 	isNecessarySession?: boolean
 	successMessage?: string
+	permission?: Permission | Permission[]
 }
 export async function requestProcess<T>({
 	functions,
 	isNecessarySession = true,
 	successMessage,
+	permission,
 }: RequestProcessProps<T>) {
 	try {
 		const session = await getServerSession(authOptions)
@@ -60,6 +65,15 @@ export async function requestProcess<T>({
 						status: 409,
 					}
 				)
+			}
+
+			if (permission) {
+				const { data: roles } = safeParse(isValidUser.role)
+				const allowed = [permission].flat().some((item) => hasPermission(roles, item))
+
+				if (!allowed) {
+					return NextResponse.json({ error: 'Sem permissão', message: 'Sem permissão' }, { status: 403 })
+				}
 			}
 		}
 		const data = await functions()
@@ -109,4 +123,20 @@ export async function requestProcess<T>({
 			{ status: 500 }
 		)
 	}
+}
+
+export const canRegisterInternally = async (route: keyof typeof ROUTE_PERMISSIONS) => {
+	const session = await getServerSession(authOptions)
+
+	if (!session?.user?.email) return false
+
+	const user = await prisma.user.findUnique({
+		where: { email: session.user.email },
+	})
+
+	if (!user || user.deletedAt) return false
+
+	const { data: roles } = safeParse(user.role)
+
+	return hasPermission(roles, ROUTE_PERMISSIONS[route])
 }

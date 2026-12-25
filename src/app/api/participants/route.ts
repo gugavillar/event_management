@@ -30,6 +30,7 @@ const handlerGet = async (request: NextRequest) => {
 				pageParams,
 				limitParams
 			),
+		permission: ['participants.list', 'participants.interest', 'participants.picture', 'groups', 'rooms', 'meetings'],
 	})
 }
 

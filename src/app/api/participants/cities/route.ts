@@ -9,6 +9,7 @@ const handleGet = async (request: NextRequest) => {
 	const isOnlyConfirmed = Boolean(request.nextUrl.searchParams.get('isOnlyConfirmed'))
 	return await requestProcess({
 		functions: async () => await getParticipantsCities(isInterestedParams, eventIdParams, isOnlyConfirmed),
+		permission: ['participants.list', 'participants.interest', 'participants.picture'],
 	})
 }
 

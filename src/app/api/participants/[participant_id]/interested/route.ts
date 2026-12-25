@@ -15,6 +15,7 @@ const handleUpdate = async (request: NextRequest, { params }: Params) => {
 
 	return await requestProcess({
 		functions: async () => await updateInterestedParticipant(routeParam, body.interested),
+		permission: 'participants.interest',
 	})
 }
 

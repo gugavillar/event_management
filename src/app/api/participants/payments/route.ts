@@ -20,6 +20,7 @@ const handlerGet = async (request: NextRequest) => {
 				paymentTypeParams as (typeof PaymentTypeAPI)[keyof typeof PaymentTypeAPI],
 				pageParams
 			),
+		permission: 'participants.payment',
 	})
 }
 
@@ -27,6 +28,7 @@ const handlePost = async (request: NextRequest) => {
 	const body = await request.json()
 	return await requestProcess({
 		functions: async () => await createParticipantPayment(body),
+		permission: 'participants.payment',
 	})
 }
 

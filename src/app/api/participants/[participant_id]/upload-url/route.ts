@@ -14,6 +14,7 @@ const handleGet = async (_: NextRequest, { params }: Params) => {
 
 	return await requestProcess({
 		functions: async () => await getUploadUrl(routeParam),
+		permission: ['participants.list', 'participants.interest'],
 	})
 }
 

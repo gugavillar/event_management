@@ -5,51 +5,49 @@ import { type VolunteerSchemaRouteType, volunteerSchemaRoute } from '@/app/api/v
 import { deepTrim, MEMBERS } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { sendMail } from '@/utils/mail'
+import { canRegisterInternally } from '@/utils/prisma'
 
 export const createVolunteer = async (
 	data: VolunteerSchemaRouteType & { eventId: string },
 	inscriptionType: string | null
 ) => {
 	try {
-		volunteerSchemaRoute
+		const parsed = volunteerSchemaRoute
 			.extend({
 				eventId: z.uuid(),
 			})
-			.parse({ ...data })
+			.parse(data)
 
-		const trimData = deepTrim(data)
+		const { address, ...restData } = deepTrim(parsed)
 
-		const { address, ...restData } = trimData
+		const isInternal = inscriptionType === 'internal'
+
+		if (isInternal && !(await canRegisterInternally('/voluntarios/listagem'))) {
+			return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+		}
+
+		const event = await prisma.event.findUnique({
+			where: {
+				id: restData.eventId,
+			},
+		})
+
+		if (!event || (!isInternal && !event.isVolunteerRegistrationOpen)) {
+			return NextResponse.json({ error: 'Inscrições encerradas' }, { status: 400 })
+		}
 
 		const isAlreadyRegistered = await prisma.volunteer.findFirst({
 			where: {
-				email: data.email,
-				eventId: data.eventId,
+				email: restData.email,
+				eventId: restData.eventId,
 			},
 		})
 
 		if (isAlreadyRegistered) {
-			return NextResponse.json({ error: 'Voluntário ja cadastrado' }, { status: 400 })
+			return NextResponse.json({ error: 'Voluntário já cadastrado' }, { status: 400 })
 		}
 
-		const isRegistrationOpen = await prisma.event.findUnique({
-			where: {
-				id: data.eventId,
-			},
-		})
-
-		if (!isRegistrationOpen?.isVolunteerRegistrationOpen && !inscriptionType) {
-			return NextResponse.json({ error: 'Inscrições encerradas' }, { status: 400 })
-		}
-
-		await sendMail({
-			email: restData.email,
-			event: isRegistrationOpen?.name ?? '',
-			name: restData.name,
-			type: MEMBERS.VOLUNTEER,
-		})
-
-		return await prisma.$transaction(async (tx) => {
+		await prisma.$transaction(async (tx) => {
 			const volunteer = await tx.volunteer.create({
 				data: restData,
 			})
@@ -61,6 +59,14 @@ export const createVolunteer = async (
 				},
 			})
 		})
+
+		// Enviado após salvar; uma falha no e-mail não invalida a inscrição
+		await sendMail({
+			email: restData.email,
+			event: event.name,
+			name: restData.name,
+			type: MEMBERS.VOLUNTEER,
+		}).catch((error) => console.error('@createVolunteer sendMail error:', error))
 	} catch (error) {
 		console.error('@createVolunteer error:', error)
 		throw Error

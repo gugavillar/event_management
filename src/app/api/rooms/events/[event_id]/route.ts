@@ -14,6 +14,7 @@ const handlerGet = async (request: NextRequest, { params }: Params) => {
 	const routeParam = await params.then((res) => res.event_id ?? '')
 	return await requestProcess({
 		functions: async () => await getRoomByEventId(routeParam, searchParams),
+		permission: 'rooms',
 	})
 }
 
