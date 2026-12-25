@@ -7,15 +7,13 @@ import type { FormParticipant } from '@/services/queries/participants/participan
 
 export const updateParticipantById = async (data: FormParticipant, id: string) => {
 	try {
-		participantSchemaRoute
+		const parsed = participantSchemaRoute
 			.extend({
 				id: z.uuid(),
 			})
 			.parse({ ...data, id })
 
-		const trimData = deepTrim(data)
-
-		const { address, ...participantData } = trimData
+		const { id: _, address, ...participantData } = deepTrim(parsed)
 
 		return await prisma.$transaction(async (tx) => {
 			await tx.participant.update({

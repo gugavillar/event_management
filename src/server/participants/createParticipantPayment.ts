@@ -19,45 +19,48 @@ export type CreateParticipantPaymentArgs = {
 
 export const createParticipantPayment = async (values: CreateParticipantPaymentArgs) => {
 	try {
-		z.object({
-			eventId: z.uuid(),
-			participantId: z.uuid(),
-			paymentReceived: z.number().optional(),
-			paymentType: z.enum([
-				PaymentTypeAPI.CARD,
-				PaymentTypeAPI.CASH,
-				PaymentTypeAPI.PIX,
-				PaymentTypeAPI.DONATION,
-				PaymentTypeAPI.DONATION_ROMERO,
-			]),
-			paymentValue: z.coerce.number().min(MIN_CURRENCY_VALUE).max(MAX_CURRENCY_VALUE),
-		}).parse({ ...values })
+		const payload = z
+			.object({
+				eventId: z.uuid(),
+				participantId: z.uuid(),
+				paymentReceived: z.number().optional(),
+				paymentType: z.enum([
+					PaymentTypeAPI.CARD,
+					PaymentTypeAPI.CASH,
+					PaymentTypeAPI.PIX,
+					PaymentTypeAPI.DONATION,
+					PaymentTypeAPI.DONATION_ROMERO,
+				]),
+				paymentValue: z.coerce.number().min(MIN_CURRENCY_VALUE).max(MAX_CURRENCY_VALUE),
+			})
+			.parse(values)
 
 		return await prisma.$transaction(async (tx) => {
 			const payment = await tx.participantPayment.create({
 				data: {
-					...values,
+					...payload,
 				},
 			})
 
-			if ([PaymentTypeAPI.DONATION, PaymentTypeAPI.DONATION_ROMERO].includes(values.paymentType)) {
+			if ([PaymentTypeAPI.DONATION, PaymentTypeAPI.DONATION_ROMERO].includes(payload.paymentType)) {
 				return
 			}
 
 			const participant = await tx.participant.findUnique({
 				where: {
-					id: values.participantId,
+					id: payload.participantId,
 				},
 			})
 
 			await tx.transactions.create({
 				data: {
-					amount: values.paymentType === PaymentTypeAPI.CARD ? (values.paymentReceived as number) : values.paymentValue,
+					amount:
+						payload.paymentType === PaymentTypeAPI.CARD ? (payload.paymentReceived as number) : payload.paymentValue,
 					amountType:
-						values.paymentType === PaymentTypeAPI.CASH ? TransactionAmountType.CASH : TransactionAmountType.ACCOUNT,
+						payload.paymentType === PaymentTypeAPI.CASH ? TransactionAmountType.CASH : TransactionAmountType.ACCOUNT,
 					date: new Date(),
 					description: `Pagamento ficha - ${participant?.name}`,
-					eventId: values.eventId,
+					eventId: payload.eventId,
 					participantPaymentId: payment.id,
 					type: TransactionsType.INCOME,
 				},

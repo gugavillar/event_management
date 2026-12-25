@@ -26,10 +26,11 @@ describe('useUpdatePassword', () => {
 		const wrapper = createWrapper()
 		const { result } = renderHook(() => useUpdatePassword(), { wrapper })
 
-		await act(async () => await result.current.update({ password: 'any-password' }))
+		await act(async () => await result.current.update({ currentPassword: 'old-password', password: 'any-password' }))
 
 		expect(updatePassword).toHaveBeenCalledWith(
 			{
+				currentPassword: 'old-password',
 				password: 'any-password',
 			},
 			expect.any(Object)

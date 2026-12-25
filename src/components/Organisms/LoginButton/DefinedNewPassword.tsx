@@ -14,15 +14,16 @@ export const DefinedNewPassword = () => {
 	const methods = useForm<DefineNewPasswordSchemaType>({
 		defaultValues: {
 			confirmPassword: '',
+			currentPassword: '',
 			password: '',
 		},
 		mode: 'onChange',
 		resolver: zodResolver(DefineNewPasswordSchema),
 	})
 
-	const handleRedefinedPassword: SubmitHandler<DefineNewPasswordSchemaType> = async ({ password }) => {
+	const handleRedefinedPassword: SubmitHandler<DefineNewPasswordSchemaType> = async ({ currentPassword, password }) => {
 		await update(
-			{ password },
+			{ currentPassword, password },
 			{
 				onError: () => toast.error('Erro ao redefinir senha'),
 				onSuccess: () => {
@@ -38,8 +39,11 @@ export const DefinedNewPassword = () => {
 			<Header>Crie uma nova senha</Header>
 			<FormProvider {...methods}>
 				<form className="flex w-full flex-col gap-6" onSubmit={methods.handleSubmit(handleRedefinedPassword)}>
+					<InputField fieldName="currentPassword" type="password">
+						Senha atual
+					</InputField>
 					<InputField fieldName="password" type="password">
-						Senha
+						Nova senha
 					</InputField>
 					<InputField fieldName="confirmPassword" type="password">
 						Confirmação de senha
