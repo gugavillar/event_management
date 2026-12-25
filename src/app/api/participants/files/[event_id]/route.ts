@@ -14,6 +14,7 @@ const handlerGet = async (request: NextRequest, { params }: Param) => {
 	const isInterested = Boolean(request.nextUrl.searchParams.get('isInterested'))
 	return await requestProcess({
 		functions: async () => await getExportParticipantsData(routeParams, isInterested),
+		permission: ['participants.list', 'participants.interest'],
 	})
 }
 

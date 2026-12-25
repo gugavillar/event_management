@@ -14,6 +14,7 @@ const handleDelete = async (_: NextRequest, { params }: Params) => {
 	const routeParam = await params.then((res) => res.room_id ?? '')
 	return await requestProcess({
 		functions: async () => removeRoomById(routeParam),
+		permission: 'rooms',
 	})
 }
 
@@ -21,6 +22,7 @@ const handlerGet = async (_: NextRequest, { params }: Params) => {
 	const routeParam = await params.then((res) => res.room_id ?? '')
 	return await requestProcess({
 		functions: async () => await getRoomById(routeParam),
+		permission: 'rooms',
 	})
 }
 
@@ -30,6 +32,7 @@ const handleUpdate = async (request: NextRequest, { params }: Params) => {
 
 	return await requestProcess({
 		functions: async () => await updateRoomById(body, routeParam),
+		permission: 'rooms',
 	})
 }
 

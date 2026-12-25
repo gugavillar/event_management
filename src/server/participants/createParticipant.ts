@@ -5,26 +5,44 @@ import { type ParticipantSchemaRouteType, participantSchemaRoute } from '@/app/a
 import { deepTrim, MEMBERS } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { sendMail } from '@/utils/mail'
+import { canRegisterInternally } from '@/utils/prisma'
 
 export const createParticipant = async (
 	data: ParticipantSchemaRouteType & { eventId: string },
 	inscriptionType: string | null
 ) => {
 	try {
-		participantSchemaRoute
+		const parsed = participantSchemaRoute
 			.extend({
 				eventId: z.uuid(),
 			})
-			.parse({ ...data })
+			.parse(data)
 
-		const trimData = deepTrim(data)
+		const { address, ...restData } = deepTrim(parsed)
 
-		const { address, ...restData } = trimData
+		const isInternal = inscriptionType === 'internal'
+		const isInterested = inscriptionType === 'interested'
+
+		if (isInternal && !(await canRegisterInternally('/participantes/listagem'))) {
+			return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+		}
+
+		const event = await prisma.event.findUnique({
+			where: {
+				id: restData.eventId,
+			},
+		})
+
+		const isAllowed = isInternal || (isInterested ? event?.isInterestedListOpen : event?.isParticipantRegistrationOpen)
+
+		if (!event || !isAllowed) {
+			return NextResponse.json({ error: 'Inscrições encerradas' }, { status: 400 })
+		}
 
 		const isAlreadyRegistered = await prisma.participant.findFirst({
 			where: {
-				email: data.email,
-				eventId: data.eventId,
+				email: restData.email,
+				eventId: restData.eventId,
 			},
 		})
 
@@ -32,26 +50,9 @@ export const createParticipant = async (
 			return NextResponse.json({ error: 'Participante já cadastrado' }, { status: 400 })
 		}
 
-		const isRegistrationOpen = await prisma.event.findUnique({
-			where: {
-				id: data.eventId,
-			},
-		})
-
-		if (!isRegistrationOpen?.isParticipantRegistrationOpen && !inscriptionType) {
-			return NextResponse.json({ error: 'Inscrições encerradas' }, { status: 400 })
-		}
-
-		await sendMail({
-			email: restData.email,
-			event: isRegistrationOpen?.name ?? '',
-			name: restData.name,
-			type: MEMBERS.PARTICIPANT,
-		})
-
-		return await prisma.$transaction(async (tx) => {
+		await prisma.$transaction(async (tx) => {
 			const participant = await tx.participant.create({
-				data: restData,
+				data: { ...restData, interested: isInterested },
 			})
 
 			await tx.participantAddress.create({
@@ -61,6 +62,14 @@ export const createParticipant = async (
 				},
 			})
 		})
+
+		// Enviado após salvar; uma falha no e-mail não invalida a inscrição
+		await sendMail({
+			email: restData.email,
+			event: event.name,
+			name: restData.name,
+			type: MEMBERS.PARTICIPANT,
+		}).catch((error) => console.error('@createParticipant sendMail error:', error))
 	} catch (error) {
 		console.error('@createParticipant error:', error)
 		throw Error

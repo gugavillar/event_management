@@ -14,6 +14,7 @@ const handlerGet = async (_: NextRequest, { params }: Params) => {
 
 	return await requestProcess({
 		functions: async () => await getMeetingById(routeParams),
+		permission: 'meetings',
 	})
 }
 

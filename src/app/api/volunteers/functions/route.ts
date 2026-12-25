@@ -9,6 +9,7 @@ const handlePost = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await createFunction(body),
+		permission: 'volunteers.functions',
 	})
 }
 
@@ -18,6 +19,7 @@ const handleGet = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await getAllFunctions(searchParams, eventParams),
+		permission: ['volunteers.functions', 'volunteers.list'],
 	})
 }
 

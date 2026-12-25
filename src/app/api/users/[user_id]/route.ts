@@ -13,6 +13,7 @@ const handleGet = async (_: NextRequest, { params }: Params) => {
 	const routeParams = await params.then((res) => res.user_id ?? '')
 	return await requestProcess({
 		functions: async () => getUserById(routeParams),
+		permission: 'users',
 	})
 }
 

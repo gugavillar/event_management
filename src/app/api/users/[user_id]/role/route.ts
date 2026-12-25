@@ -19,6 +19,7 @@ const handleUpdate = async (request: NextRequest, { params }: Params) => {
 
 	return await requestProcess({
 		functions: async () => await updateUserRole(routeParam, body.permissions, session?.user?.id as string),
+		permission: 'users',
 	})
 }
 

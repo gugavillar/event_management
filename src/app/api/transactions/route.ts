@@ -8,6 +8,7 @@ const handlerPost = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await createTransaction(data),
+		permission: 'transactions',
 	})
 }
 
@@ -18,6 +19,7 @@ const handlerGet = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await getTransactions(eventId, searchTransaction, pageParams),
+		permission: 'transactions',
 	})
 }
 

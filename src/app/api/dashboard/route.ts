@@ -8,6 +8,7 @@ const handlerGet = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await getDashboard(eventIdParams),
+		permission: 'dashboard',
 	})
 }
 

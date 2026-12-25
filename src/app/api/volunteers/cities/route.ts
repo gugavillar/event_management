@@ -7,6 +7,7 @@ const handleGet = async (request: NextRequest) => {
 	const eventIdParams = request.nextUrl.searchParams.get('eventId')
 	return await requestProcess({
 		functions: async () => await getVolunteerCities(eventIdParams),
+		permission: 'volunteers.list',
 	})
 }
 

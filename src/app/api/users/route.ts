@@ -12,6 +12,7 @@ const handlerPost = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await createUser(body),
+		permission: 'users',
 	})
 }
 
@@ -21,6 +22,7 @@ const handlerGet = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await getAllUsers(searchParams, pageParams),
+		permission: 'users',
 	})
 }
 

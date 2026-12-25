@@ -8,6 +8,7 @@ const handlerPost = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await createDonation(data),
+		permission: 'donations',
 	})
 }
 
@@ -17,6 +18,7 @@ const handlerGet = async (request: NextRequest) => {
 
 	return await requestProcess({
 		functions: async () => await getAllDonations(searchParams, pageParams),
+		permission: 'donations',
 	})
 }
 

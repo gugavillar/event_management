@@ -13,6 +13,7 @@ const handlerGet = async (_: NextRequest, { params }: Param) => {
 	const routeParams = await params.then((res) => res.event_id ?? '')
 	return await requestProcess({
 		functions: async () => await getExportPresenceMeeting(routeParams),
+		permission: 'meetings',
 	})
 }
 
