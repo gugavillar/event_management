@@ -71,6 +71,7 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ github.event.repository.name }}:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ github.event.repository.name }}:${{ github.sha  }}
           platforms: linux/amd64
           build-args: |
             NEXT_PUBLIC_API_BASE_URL=${{ secrets.API_BASE_URL }}
@@ -78,3 +79,4 @@ jobs:
             NEXT_PUBLIC_PIX_KEY=${{ secrets.PIX_KEY }}
             NEXT_PUBLIC_PHONE=${{ secrets.PHONE }}
             NEXT_PUBLIC_MICROSOFT_CLARITY=${{ secrets.MICROSOFT_CLARITY }}
+            NEXT_DEPLOYMENT_ID=${{ github.sha }}
