@@ -1,4 +1,4 @@
-import { RotateCcwKey, UserLock, UserRoundKey } from 'lucide-react'
+import { RotateCcwKey, Trash2, UserLock, UserRoundKey } from 'lucide-react'
 
 import { Tooltip, UserTag } from '@/components/Atoms'
 import { COMMON_PROPS_TOOLTIPS_BUTTON_TABLE, USER_STATUS } from '@/constants'
@@ -32,7 +32,8 @@ export const formatTableData = (
 	userId: string,
 	handleOpenPermissionDrawer: (id: UserAPI['id']) => void,
 	handleResetPassword: (id: UserAPI['id']) => void,
-	handleBlockUser: (id: UserAPI['id']) => void
+	handleBlockUser: (id: UserAPI['id']) => void,
+	handleDeleteUser: (id: UserAPI['id']) => void
 ) => {
 	if (!data) return []
 
@@ -60,6 +61,12 @@ export const formatTableData = (
 						trigger={<UserLock className="cursor-pointer" onClick={() => handleBlockUser(user.id)} size={20} />}
 					>
 						Bloquear usuário
+					</Tooltip>
+					<Tooltip
+						{...COMMON_PROPS_TOOLTIPS_BUTTON_TABLE}
+						trigger={<Trash2 className="cursor-pointer" onClick={() => handleDeleteUser(user.id)} size={20} />}
+					>
+						Remover usuário
 					</Tooltip>
 				</div>
 			),

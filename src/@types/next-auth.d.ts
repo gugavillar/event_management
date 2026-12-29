@@ -18,5 +18,6 @@ declare module 'next-auth/jwt' {
 		role: string | null
 		id: UUID
 		firstAccess: boolean
+		invalid?: boolean
 	}
 }

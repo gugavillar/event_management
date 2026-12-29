@@ -8,6 +8,13 @@ export default withAuth(
 	async function middleware(req) {
 		const { pathname } = req.nextUrl
 		const nextToken = req.nextauth.token
+
+		if (nextToken?.invalid) {
+			const res = NextResponse.redirect(new URL('/', req.url))
+			res.cookies.delete('event-manager.session-token')
+			return res
+		}
+
 		const { data: parsedRoles, success } = safeParse(nextToken?.role)
 		const requiredPermission = ROUTE_PERMISSIONS[pathname as keyof typeof ROUTE_PERMISSIONS]
 

@@ -65,6 +65,7 @@ export enum USERS_MODAL_TYPE {
 	USER_PERMISSION = 'user_permission',
 	CREATE = 'create',
 	RESET_PASSWORD = 'reset-password',
+	DELETE = 'delete',
 }
 
 export const FILES_TYPES = {

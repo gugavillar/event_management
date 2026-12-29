@@ -20,7 +20,7 @@ export default async function AdminLayout({
 	}
 
 	return (
-		<SessionProvider session={session}>
+		<SessionProvider refetchInterval={30} refetchOnWindowFocus session={session}>
 			<AuthGuard>
 				<main className="grid h-full grid-cols-1 md:grid-cols-[auto_1fr]">
 					<Sidebar />
