@@ -11,16 +11,37 @@ const isProduction = process.env.NODE_ENV === 'production'
 export const authOptions: NextAuthOptions = {
 	callbacks: {
 		async jwt({ token, user }) {
-			if (user?.role) {
+			if (user) {
 				token.role = user.role
 				token.firstAccess = user.firstAccess
+			}
+
+			if (token.sub) {
+				const currentUser = await prisma.user.findUnique({
+					select: {
+						deletedAt: true,
+					},
+					where: { id: token.sub },
+				})
+
+				if (!currentUser || currentUser.deletedAt) {
+					token.invalid = true
+				}
 			}
 
 			return token
 		},
 
 		async session({ session, token }) {
-			if (token && session.user) {
+			if (token.invalid) {
+				return {
+					...session,
+					expires: new Date(0).toISOString(),
+					user: undefined,
+				}
+			}
+
+			if (session.user) {
 				session.user.id = token.sub as string
 				session.user.role = token.role
 				session.user.firstAccess = token.firstAccess

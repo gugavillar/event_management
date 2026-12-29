@@ -35,6 +35,7 @@ export const ENDPOINTS = {
 	DELETE_PARTICIPANT: (participant_id: string) => `${BASE_PATH.PARTICIPANTS}/${participant_id}`,
 	DELETE_ROOM: (room_id: string) => `${BASE_PATH.ROOMS}/room/${room_id}`,
 	DELETE_TRANSACTION: (transaction_id: string) => `${BASE_PATH.TRANSACTIONS}/${transaction_id}`,
+	DELETE_USER: (user_id: string) => `${BASE_PATH.USERS}/${user_id}`,
 	DELETE_VOLUNTEER: (volunteer_id: string) => `${BASE_PATH.VOLUNTEERS}/${volunteer_id}`,
 	EXPORT_MEETING_PRESENCE: (event_id: string) => `
 		${BASE_PATH.MEETINGS}/files/${event_id}`,

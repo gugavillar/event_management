@@ -1,7 +1,10 @@
 import type { NextRequest } from 'next/server'
+import { getServerSession } from 'next-auth'
 
-import { getUserById } from '@/server'
+import { getUserById, removeUserById } from '@/server'
 import { requestProcess } from '@/utils/prisma'
+
+import { authOptions } from '../../auth/[...nextauth]/authOptions'
 
 type Params = {
 	params: Promise<{
@@ -17,4 +20,14 @@ const handleGet = async (_: NextRequest, { params }: Params) => {
 	})
 }
 
-export { handleGet as GET }
+const handleDelete = async (_: NextRequest, { params }: Params) => {
+	const session = await getServerSession(authOptions)
+	const routeParam = await params.then((res) => res.user_id ?? '')
+
+	return await requestProcess({
+		functions: async () => await removeUserById(routeParam, session?.user?.id as string),
+		permission: 'users',
+	})
+}
+
+export { handleDelete as DELETE, handleGet as GET }

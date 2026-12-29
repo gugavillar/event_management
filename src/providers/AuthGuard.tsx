@@ -7,15 +7,15 @@ import { useEffect } from 'react'
 import { PRINCIPAL_LINKS } from '@/constants'
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
-	const { status } = useSession()
+	const { status, data } = useSession()
 	const pathname = usePathname()
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: Necessary to verify token in every page
 	useEffect(() => {
-		if (status === 'unauthenticated') {
+		if (status === 'unauthenticated' || !data?.user?.id) {
 			signOut({ callbackUrl: PRINCIPAL_LINKS.LOGIN })
 		}
-	}, [status, pathname])
+	}, [status, pathname, data])
 
 	return <>{children}</>
 }

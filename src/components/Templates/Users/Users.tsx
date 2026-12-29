@@ -28,6 +28,8 @@ const UserPermissionDrawer = dynamic(() => import('@/components/Organisms').then
 
 const UserResetPasswordModal = dynamic(() => import('@/components/Organisms').then((mod) => mod.UserResetPasswordModal))
 
+const UserDeleteModal = dynamic(() => import('@/components/Organisms').then((mod) => mod.UserDeleteModal))
+
 export const Users = ({ userId }: UsersProps) => {
 	const [selectedUser, setSelectedUser] = useState<SelectedUser | null>(null)
 
@@ -45,12 +47,17 @@ export const Users = ({ userId }: UsersProps) => {
 		setSelectedUser({ id, modal: USERS_MODAL_TYPE.BLOCK })
 	}, [])
 
+	const handleOpenDeleteUserModal = useCallback((id: UserAPI['id']) => {
+		setSelectedUser({ id, modal: USERS_MODAL_TYPE.DELETE })
+	}, [])
+
 	const formatData = formatTableData(
 		users?.data,
 		userId,
 		handleOpenPermissionDrawer,
 		handleOpenResetPasswordModal,
-		handleOpenBlockUserModal
+		handleOpenBlockUserModal,
+		handleOpenDeleteUserModal
 	)
 
 	const hasMoreThanOnePage = !!users?.totalPages && users.totalPages > 1
@@ -70,6 +77,7 @@ export const Users = ({ userId }: UsersProps) => {
 			<UserPermissionDrawer selectedUser={selectedUser} setSelectedUser={setSelectedUser} />
 			<UserResetPasswordModal selectedUser={selectedUser} setSelectedUser={setSelectedUser} />
 			<BlockUserModal selectedUser={selectedUser} setSelectedUser={setSelectedUser} />
+			<UserDeleteModal selectedUser={selectedUser} setSelectedUser={setSelectedUser} />
 		</PageContent>
 	)
 }
