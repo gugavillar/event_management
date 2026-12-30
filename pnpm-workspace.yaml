@@ -1,7 +1,7 @@
 onlyBuiltDependencies:
-  - '@prisma/client'
-  - '@tailwindcss/oxide'
-  - '@prisma/engines'
+  - "@prisma/client"
+  - "@tailwindcss/oxide"
+  - "@prisma/engines"
   - prisma
   - esbuild
   - sharp
