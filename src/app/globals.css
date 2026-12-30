@@ -2,44 +2,44 @@
 @plugin "@tailwindcss/forms";
 
 @theme {
-  --animate-overlay-in: fade-in 250ms ease-out;
-  --animate-overlay-out: fade-out 250ms ease-in;
-  --animate-sheet-in: slide-in 350ms ease-out;
-  --animate-sheet-out: slide-out 350ms ease-in;
+	--animate-overlay-in: fade-in 250ms ease-out;
+	--animate-overlay-out: fade-out 250ms ease-in;
+	--animate-sheet-in: slide-in 350ms ease-out;
+	--animate-sheet-out: slide-out 350ms ease-in;
 }
 
 @keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
 }
 
 @keyframes fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
 }
 
 @keyframes slide-in {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
+	from {
+		transform: translateX(100%);
+	}
+	to {
+		transform: translateX(0);
+	}
 }
 
 @keyframes slide-out {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(100%);
-  }
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(100%);
+	}
 }

@@ -40,15 +40,7 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": [
-			"src/**/*.{js,jsx,ts,tsx}",
-			"prisma/**/*.{js,ts}",
-			"package.json",
-			"vitest.config.ts",
-			"vitest.setup.ts",
-			"next.config.mjs",
-			"tsconfig.json"
-		]
+		"includes": ["**", "!!**/dist", "!!**/build", "!!**/.next", "!!**/coverage"]
 	},
 	"formatter": {
 		"attributePosition": "auto",
@@ -82,6 +74,7 @@
 		"rules": {
 			"a11y": {
 				"noLabelWithoutControl": "off",
+				"noSvgWithoutTitle": "off",
 				"useKeyWithClickEvents": "off",
 				"useValidAriaRole": "off"
 			},
