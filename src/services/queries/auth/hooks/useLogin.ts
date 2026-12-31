@@ -14,11 +14,12 @@ export const useLogin = () => {
 	const { push } = useRouter()
 
 	const { isPending, mutateAsync: login } = useMutation({
-		mutationFn: async ({ email, password }: LoginButtonSchemaType) =>
+		mutationFn: async ({ email, password, turnstileToken }: LoginButtonSchemaType & { turnstileToken: string }) =>
 			await signIn('credentials', {
 				email,
 				password,
 				redirect: false,
+				turnstileToken,
 			}),
 		onError: () => {
 			toast.error('Erro ao efetuar login')

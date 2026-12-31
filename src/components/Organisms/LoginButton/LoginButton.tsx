@@ -1,10 +1,10 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { FormProvider, type SubmitHandler, useForm } from 'react-hook-form'
 
-import { Button, Header } from '@/components/Atoms'
+import { Button, Header, Turnstile } from '@/components/Atoms'
 import { InputField } from '@/components/Molecules'
 import { convertToBoolean } from '@/formatters'
 import { useLogin } from '@/services/queries/auth'
@@ -22,12 +22,18 @@ export const LoginButton = () => {
 		resolver: zodResolver(LoginButtonSchema),
 	})
 	const { login, isPending, hasToDefineNewPassword, setHasToDefineNewPassword } = useLogin()
+	const [token, setToken] = useState('')
+	// Cada token só vale uma vez, então o widget é recriado após cada tentativa
+	const [attempt, setAttempt] = useState(0)
 
 	const handleSubmitLogin: SubmitHandler<LoginButtonSchemaType> = async (values) => {
 		await login({
 			email: values.email,
 			password: values.password,
+			turnstileToken: token,
 		})
+		setToken('')
+		setAttempt((value) => value + 1)
 	}
 
 	useLayoutEffect(() => {
@@ -49,9 +55,10 @@ export const LoginButton = () => {
 					<InputField fieldName="password" type="password">
 						Senha
 					</InputField>
+					<Turnstile key={attempt} onToken={setToken} />
 					<Button
 						className="items-center justify-center border-transparent bg-teal-500 text-base text-gray-50 transition-colors duration-500 hover:bg-teal-400 hover:text-slate-800"
-						disabled={!methods.formState.isValid}
+						disabled={!methods.formState.isValid || !token}
 						isLoading={isPending}
 					>
 						Entrar

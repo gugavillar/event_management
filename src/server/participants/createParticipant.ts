@@ -6,12 +6,14 @@ import { deepTrim, MEMBERS } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { sendMail } from '@/utils/mail'
 import { canRegisterInternally } from '@/utils/prisma'
+import { verifyTurnstile } from '@/utils/turnstile'
 
 export const createParticipant = async (
 	data: ParticipantSchemaRouteType & { eventId: string },
 	inscriptionType: string | null
 ) => {
 	try {
+		console.log(data)
 		const parsed = participantSchemaRoute
 			.extend({
 				eventId: z.uuid(),
@@ -25,6 +27,10 @@ export const createParticipant = async (
 
 		if (isInternal && !(await canRegisterInternally('/participantes/listagem'))) {
 			return NextResponse.json({ error: 'Sem permissão' }, { status: 403 })
+		}
+
+		if (!isInternal && !(await verifyTurnstile((data as { turnstileToken?: string }).turnstileToken))) {
+			return NextResponse.json({ error: 'Não foi possível confirmar que você é humano' }, { status: 400 })
 		}
 
 		const event = await prisma.event.findUnique({

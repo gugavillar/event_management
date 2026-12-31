@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { FormProvider, type SubmitHandler, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { Step } from '@/components/Atoms'
+import { Step, Turnstile } from '@/components/Atoms'
 import { AddressExternalForm, PaymentExternalForm } from '@/components/Organisms'
 import { VolunteerExternalForm } from '@/components/Organisms/VolunteerExternalForm'
 import { MEMBERS, PAYMENT_METHOD_EXTERNAL_OPTIONS } from '@/constants'
@@ -22,6 +22,8 @@ export type ExternalVolunteerFormProps = {
 
 export const ExternalVolunteerForm = ({ registrationValue, eventId }: ExternalVolunteerFormProps) => {
 	const [currentStep, setCurrentStep] = useState(0)
+	const [token, setToken] = useState('')
+	const [attempt, setAttempt] = useState(0)
 
 	const { create, isPending } = useCreateVolunteer()
 	const methods = useForm<FullSchemaType>({
@@ -74,6 +76,7 @@ export const ExternalVolunteerForm = ({ registrationValue, eventId }: ExternalVo
 
 	const onSubmit: SubmitHandler<FullSchemaType> = async () => {
 		if (!eventId) return
+		if (!token) return toast.error('Aguarde a verificação de segurança e tente novamente')
 
 		const { hasCell, cell, hasHealth, health, paymentMethod, terms, pixModal, ...data } = methods.getValues()
 
@@ -87,20 +90,23 @@ export const ExternalVolunteerForm = ({ registrationValue, eventId }: ExternalVo
 			relativePhone: data.relativePhone.replace(/\D/g, ''),
 		}
 
-		await create(
-			{ ...formattedData },
-			{
-				onError: (error) => generateToastError(error, 'Erro ao realizar inscrição'),
-				onSuccess: () => {
-					if (paymentMethod === PAYMENT_METHOD_EXTERNAL_OPTIONS[1].value) {
-						return methods.setValue('pixModal', true)
-					}
-					setCurrentStep(0)
-					methods.reset()
-					toast.success('Inscrição realizada com sucesso!')
-				},
-			}
-		)
+		const payload = { ...formattedData, turnstileToken: token }
+
+		await create(payload, {
+			onError: (error) => generateToastError(error, 'Erro ao realizar inscrição'),
+			onSettled: () => {
+				setToken('')
+				setAttempt((value) => value + 1)
+			},
+			onSuccess: () => {
+				if (paymentMethod === PAYMENT_METHOD_EXTERNAL_OPTIONS[1].value) {
+					return methods.setValue('pixModal', true)
+				}
+				setCurrentStep(0)
+				methods.reset()
+				toast.success('Inscrição realizada com sucesso!')
+			},
+		})
 	}
 
 	return (
@@ -119,7 +125,12 @@ export const ExternalVolunteerForm = ({ registrationValue, eventId }: ExternalVo
 							title: 'Endereço',
 						},
 						{
-							content: <PaymentExternalForm registrationValue={registrationValue} setCurrentStep={setCurrentStep} />,
+							content: (
+								<>
+									<PaymentExternalForm registrationValue={registrationValue} setCurrentStep={setCurrentStep} />
+									<Turnstile key={attempt} onToken={setToken} />
+								</>
+							),
 							title: 'Pagamento',
 						},
 					]}
