@@ -4,6 +4,7 @@ import CredentialsProvider from 'next-auth/providers/credentials'
 
 import { safeParse } from '@/constants'
 import { prisma } from '@/lib/prisma'
+import { verifyTurnstile } from '@/utils/turnstile'
 
 const COOKIE_PREFIX = 'event-manager'
 const isProduction = process.env.NODE_ENV === 'production'
@@ -89,7 +90,11 @@ export const authOptions: NextAuthOptions = {
 					throw new Error('Credenciais inválidas!')
 				}
 
-				const { email, password } = credentials
+				const { email, password, turnstileToken } = credentials
+
+				if (!(await verifyTurnstile(turnstileToken))) {
+					throw new Error('Não foi possível confirmar que você é humano')
+				}
 
 				const user = await prisma.user.findUnique({
 					where: { email },
@@ -137,6 +142,9 @@ export const authOptions: NextAuthOptions = {
 				password: {
 					label: 'Password',
 					type: 'password',
+				},
+				turnstileToken: {
+					type: 'hidden',
 				},
 			},
 			name: 'credentials',

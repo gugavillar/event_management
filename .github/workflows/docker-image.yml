@@ -79,4 +79,5 @@ jobs:
             NEXT_PUBLIC_PIX_KEY=${{ secrets.PIX_KEY }}
             NEXT_PUBLIC_PHONE=${{ secrets.PHONE }}
             NEXT_PUBLIC_MICROSOFT_CLARITY=${{ secrets.MICROSOFT_CLARITY }}
+            NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.TURNSTILE_SITE_KEY}}
             NEXT_DEPLOYMENT_ID=${{ github.sha }}
